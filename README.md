@@ -90,15 +90,7 @@ Claude 連携を使うと、タスク名・締め切り・空き時間が Anthro
 
 ## リリースの作り方
 
-`v` で始まるタグを push すると、GitHub Actions（`.github/workflows/build-windows.yml`）が Windows 上でテストとビルドを行い、インストーラーをその Release に添付します。
-
-```bash
-git tag v1.0.0
-```
-
-```bash
-git push origin v1.0.0
-```
+`main` に push すると、GitHub Actions（`.github/workflows/build-windows.yml`）が Windows 上でテストとビルドを行い、`package.json` のバージョン（例：`v1.0.0`）の Release を作ってインストーラーを添付します。新しいバージョンを出すときは `package.json` の `version` を上げてから push してください。
 
 `installer/` には、インストーラーを使わずに入れるためのセットアップスクリプト（`setup.bat` / `install.ps1` / `uninstall.ps1`）があります。
 
