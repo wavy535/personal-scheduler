@@ -49,6 +49,17 @@ jobs:
           path: |
             dist/*.exe
             dist/*-setup.zip
+      - name: Remove old assets from the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.ver.outputs.version }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release view "$tag" --json assets -q '.assets[].name' | while read -r n; do
+              [ -n "$n" ] && gh release delete-asset "$tag" "$n" -y
+            done
+          fi
       - name: Create / update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -60,8 +71,8 @@ jobs:
             dist/*-setup.zip
           body: |
             ## ダウンロード
-            - **パーソナライズ・スケジューラー Setup ${{ steps.ver.outputs.version }}.exe** … インストーラー（おすすめ）
-            - **パーソナライズ・スケジューラー ${{ steps.ver.outputs.version }}.exe** … インストール不要のポータブル版
+            - **PersonalScheduler-Setup-${{ steps.ver.outputs.version }}.exe** … インストーラー（おすすめ）
+            - **PersonalScheduler-${{ steps.ver.outputs.version }}-portable.exe** … インストール不要のポータブル版
             - **PersonalScheduler-${{ steps.ver.outputs.version }}-setup.zip** … 展開して setup.bat を実行するセットアップ一式（アプリ本体・アンインストーラー・ソース同梱）
 
             コード署名をしていないため、初回は SmartScreen の警告が出ることがあります（「詳細情報」→「実行」）。

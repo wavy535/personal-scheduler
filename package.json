@@ -39,10 +39,14 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "PersonalScheduler-Setup-${version}.${ext}"
     },
     "mac": {
       "target": "dmg"
+    },
+    "portable": {
+      "artifactName": "PersonalScheduler-${version}-portable.${ext}"
     }
   },
   "license": "MIT",
