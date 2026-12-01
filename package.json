@@ -1,0 +1,50 @@
+{
+  "name": "personal-scheduler",
+  "productName": "パーソナライズ・スケジューラー",
+  "version": "1.0.0",
+  "description": "性格・行動特性連動型スケジュール管理アプリ（SPEC-SCHED-2026-001 準拠）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs",
+    "dist:win": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@google/genai": "^3.6.1"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "local.personal.scheduler",
+    "productName": "パーソナライズ・スケジューラー",
+    "files": [
+      "main.js",
+      "preload.js",
+      "ai.js",
+      "gemini.js",
+      "kit.js",
+      "renderer/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  },
+  "license": "MIT",
+  "author": "wavy535"
+}

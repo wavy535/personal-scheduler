@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>パーソナライズ・スケジューラー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="logo">◷</span><span id="today-label"></span></div>
+    <div class="top-right">
+      <span id="mode-badge" class="mode-badge"></span>
+      <button id="theme-btn" class="icon-btn" data-act="toggleTheme" title="ダーク／ライト切替 (Ctrl+Shift+D)">◐</button>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div id="proposal-slot"></div>
+
+  <nav id="bottomnav" aria-label="メインナビゲーション">
+    <button data-nav="home"><span class="ni">⌂</span><span>ホーム</span></button>
+    <button data-nav="calendar"><span class="ni">▦</span><span>カレンダー</span></button>
+    <button data-nav="focus" class="nav-focus"><span class="ni">◉</span><span>フォーカス</span></button>
+    <button data-nav="tasks"><span class="ni">☰</span><span>タスク</span></button>
+    <button data-nav="settings"><span class="ni">⚙</span><span>設定</span></button>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="onboarding-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <input type="file" id="fallback-import" accept=".json" hidden>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
