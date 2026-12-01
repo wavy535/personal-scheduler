@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: windows-latest
@@ -28,21 +32,37 @@ jobs:
         id: ver
         shell: bash
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Make setup bundle (setup.bat + app + source)
+        shell: pwsh
+        run: |
+          $v = '${{ steps.ver.outputs.version }}'
+          $top = "PersonalScheduler-$v-setup"
+          New-Item -ItemType Directory -Path $top, "$top/source" | Out-Null
+          Copy-Item installer/* $top
+          Copy-Item README.md, LICENSE $top
+          Copy-Item dist/win-unpacked "$top/app" -Recurse
+          git archive --format=zip --prefix=schedule-app/ -o "$top/source/schedule-app-source.zip" HEAD
+          Compress-Archive -Path $top -DestinationPath "dist/$top.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: windows-installer
-          path: dist/*.exe
+          path: |
+            dist/*.exe
+            dist/*-setup.zip
       - name: Create / update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
           name: パーソナライズ・スケジューラー ${{ steps.ver.outputs.version }}
           target_commitish: ${{ github.sha }}
-          files: dist/*.exe
+          files: |
+            dist/*.exe
+            dist/*-setup.zip
           body: |
             ## ダウンロード
             - **パーソナライズ・スケジューラー Setup ${{ steps.ver.outputs.version }}.exe** … インストーラー（おすすめ）
             - **パーソナライズ・スケジューラー ${{ steps.ver.outputs.version }}.exe** … インストール不要のポータブル版
+            - **PersonalScheduler-${{ steps.ver.outputs.version }}-setup.zip** … 展開して setup.bat を実行するセットアップ一式（アプリ本体・アンインストーラー・ソース同梱）
 
             コード署名をしていないため、初回は SmartScreen の警告が出ることがあります（「詳細情報」→「実行」）。
             使い方は [README](https://github.com/${{ github.repository }}#readme) を見てください。
